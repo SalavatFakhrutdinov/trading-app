@@ -14,6 +14,7 @@ from dataclasses import dataclass
 class HealthCheckResult:
     status: str
     checks: dict[str, bool]
+    runtime_state: str | None = None
 
 
 class HealthChecker:
@@ -30,6 +31,7 @@ class HealthChecker:
         orchestrator_initialized: bool,
         artifact_manager_initialized: bool,
         execution_engine_initialized: bool,
+        runtime_state: str | None = None,
     ) -> HealthCheckResult:
         """Return a passive health summary with no corrective side effects."""
 
@@ -39,10 +41,14 @@ class HealthChecker:
             "artifact_manager_initialized": artifact_manager_initialized,
             "execution_engine_initialized": execution_engine_initialized,
         }
-        if not config_loaded or not orchestrator_initialized:
+        if runtime_state in {"failed", "stopped"}:
             status = "unhealthy"
+        elif not config_loaded or not orchestrator_initialized:
+            status = "unhealthy"
+        elif runtime_state in {"starting", "stopping"}:
+            status = "degraded"
         elif not artifact_manager_initialized or not execution_engine_initialized:
             status = "degraded"
         else:
             status = "healthy"
-        return HealthCheckResult(status=status, checks=checks)
+        return HealthCheckResult(status=status, checks=checks, runtime_state=runtime_state)

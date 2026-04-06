@@ -1,4 +1,29 @@
 # AI Crypto Trading System — Roadmap
+## Runtime Service
+
+Current runtime entrypoints are thin wrappers around the shared bootstrap layer.
+They build the dependency graph, start lifecycle-managed components, enter a
+long-lived serving phase, and stop gracefully on `SIGINT` / `SIGTERM`.
+
+Local run:
+
+```bash
+python scripts/run_local.py
+python scripts/run_paper.py
+python scripts/run_backtest.py
+python scripts/run_live.py
+```
+
+Docker run:
+
+```bash
+docker build -t trading-app .
+docker run --rm trading-app python scripts/run_local.py
+```
+
+The orchestrator still owns pipeline flow. Scripts and Docker only package and
+start the service process.
+
 ## Phase 1 — Core & Domain Foundation
 
 Базовая инфраструктура системы.
