@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -18,8 +19,8 @@ def build_script_runtime(**kwargs):
     return _build_script_runtime(mode_override=MODE_OVERRIDE, **kwargs)
 
 
-async def main() -> int:
-    return await _main(MODE_OVERRIDE)
+async def main(argv: Sequence[str] | None = None) -> int:
+    return await _main(MODE_OVERRIDE, argv)
 
 
 if __name__ == "__main__":  # pragma: no cover
