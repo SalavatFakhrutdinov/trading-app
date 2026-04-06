@@ -1,0 +1,1 @@
+"""Thin script entrypoints package."""

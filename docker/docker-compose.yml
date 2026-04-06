@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    working_dir: /app
+    command: ["python", "scripts/run_local.py"]
+    environment:
+      APP__EXECUTION__MODE: paper
+    volumes:
+      - ../configs:/app/configs:ro
+      - ../artifacts:/app/artifacts

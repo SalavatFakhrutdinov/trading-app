@@ -1,0 +1,95 @@
+market:
+  source: bybit
+  symbols_mode: top100
+  min_24h_volume_usd: 30000000
+  anchor_symbols:
+    - BTCUSDT
+
+orderflow:
+  enabled: true
+  sources:
+    - bybit_orderbook
+    - bybit_trades
+    - bybit_liquidations
+  fallback:
+    - binance_streams
+
+strategy:
+  strong_levels_from: D1
+  false_breakout_window_min: 60
+  false_breakout_window_max: 120
+  near_retest_days: 7
+  min_rr: 3.0
+  abnormal_bar_atr_threshold: 2.5
+
+risk:
+  max_open_positions: 3
+  position_notional_pct: 0.02
+  risk_pct_of_position: 0.10
+  leverage_max: 10
+  min_rr: 3.0
+  move_sl_to_breakeven_at_rr: 2.0
+  trailing_stop_enabled: true
+
+ai:
+  enabled: true
+  role: ranking_and_filter
+  confidence_threshold: 0.60
+  timeout_seconds: 5
+  memory_size: 50
+  model_name: mock
+  strict_json: true
+
+execution:
+  mode: paper
+  default_slippage_bps: 5
+  default_fee_bps: 5
+  allow_partial_fills: true
+
+monitoring:
+  enabled: true
+  collect_metrics: true
+  collect_traces: true
+  healthcheck_enabled: true
+  trace_history_size: 100
+
+logging:
+  level: INFO
+
+bybit:
+  ws_public_url: wss://stream.bybit.com/v5/public/linear
+  rest_url: https://api.bybit.com
+  orderbook_depth: 50
+  reconnect_max_attempts: 10
+  reconnect_base_delay_seconds: 1.0
+  request_timeout_seconds: 10.0
+  screener_cache_ttl_seconds: 300
+  trade_buffer_size: 500
+  liquidation_window_seconds: 300
+
+tradingview:
+  enabled: true
+  route_path: /webhook
+  secret: null
+
+features:
+  indicators:
+    sma_fast_period: 50
+    sma_slow_period: 200
+    atr_period: 14
+    abnormal_bar_threshold: 2.5
+  volatility:
+    lookback: 20
+    contraction_ratio: 0.8
+    expansion_ratio: 1.2
+  accumulation:
+    lookback: 20
+    level_tolerance_pct: 0.0025
+    narrow_range_threshold_pct: 0.01
+    min_touches: 3
+  orderflow:
+    imbalance_depth: 10
+    large_trade_threshold_notional: 100000
+    liquidity_cluster_threshold: 50000
+    burst_trade_count: 8
+    burst_volume_threshold: 250000

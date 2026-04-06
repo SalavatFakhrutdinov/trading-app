@@ -1,0 +1,11 @@
+telegram:
+  enabled: true
+  bot_token: ""
+  chat_id: ""
+  notifications:
+    signal_detected: true
+    ai_decision: true
+    trade_opened: true
+    trade_closed: true
+    health_summary: false
+  include_chart: true
